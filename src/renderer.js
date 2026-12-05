@@ -2069,7 +2069,7 @@ function hormDayInfoText(d, cycleLen, periodLen) {
     practicas='🧘 <b>Prácticas:</b> anidar/ordenar casa, listas, límites claros, meditación, masaje, escritura reflexiva.';
     cuidados='🌿 <b>Cuidados:</b> magnesio+calcio para SPM, baños tibios, pasiflora/valeriana, dormir temprano, evita decisiones grandes los últimos 3 días.';
   }
-  return `<b>Día ${d}/${cycleLen} — ${fase}</b><br><span class="su-a861ba">● Estrógeno ${e}</span> · <span class="su-721a46">● Progesterona ${p}</span> · <span class="su-7c91e2">● LH ${l}</span> · <span class="su-752b1a">● FSH ${f}</span><br><span class="su-57f9e3">${energia}</span>
+  return `<b>Día ${d}/${cycleLen} — ${fase}</b><br><span class="horm-c-estrogen">● Estrógeno ${e}</span> · <span class="horm-c-progesterone">● Progesterona ${p}</span> · <span class="horm-c-lh">● LH ${l}</span> · <span class="horm-c-fsh">● FSH ${f}</span><br><span class="su-57f9e3">${energia}</span>
     <div class="horm-suggest-grid">
       <div class="horm-suggest-card">${alimentos}</div>
       <div class="horm-suggest-card">${entreno}</div>

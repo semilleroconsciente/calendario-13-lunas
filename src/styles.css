@@ -887,6 +887,14 @@ body[data-theme="medianoche"] { --bg:#050508; --bg2:#0a0a10; --panel:#141418; --
 
 .hormonal-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: var(--muted); }
 .horm-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+.horm-dot-estrogen { background: #e76e8a; }
+.horm-dot-progesterone { background: #7ab8ff; }
+.horm-dot-lh { background: #e8c56a; }
+.horm-dot-fsh { background: #8fd694; }
+.horm-c-estrogen { color: #e76e8a; font-weight: 700; }
+.horm-c-progesterone { color: #7ab8ff; font-weight: 700; }
+.horm-c-lh { color: #e8c56a; font-weight: 700; }
+.horm-c-fsh { color: #8fd694; font-weight: 700; }
 .hormonal-tooltip { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: var(--gold); pointer-events: none; transform: translateX(-50%); white-space: nowrap; }
 .hormonal-tooltip.hidden { display: none; }
 .horm-suggest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }

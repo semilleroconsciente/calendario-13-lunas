@@ -81,16 +81,16 @@
       <div id="mensPanelHormonas" class="hidden">
         <div class="menstrual-card su-d46224">
           <h4>🧬 Diagrama hormonal (<span id="mensHormLen">28</span> días)</h4>
-          <p class="muted su-11a508">Curvas estimadas de Estrógeno, Progesterona, LH y FSH adaptadas a <b>tu duración</b>. Toca un día para ver detalle. No es medición real — solo educativo.</p>
+          <p class="muted su-11a508">Curvas estimadas de <span class="horm-c-estrogen">Estrógeno</span>, <span class="horm-c-progesterone">Progesterona</span>, <span class="horm-c-lh">LH</span> y <span class="horm-c-fsh">FSH</span> adaptadas a <b>tu duración</b>. Toca un día para ver detalle. No es medición real — solo educativo.</p>
           <div class="su-d461c9">
             <canvas id="hormonalChart" width="480" height="220" role="img" aria-label="Gráfico de energía y ánimo por fase del ciclo" class="su-f49b15"></canvas>
             <div id="hormonalTooltip" class="hormonal-tooltip hidden"></div>
           </div>
           <div class="hormonal-legend">
-            <span><i class="horm-dot su-dfb5d2"></i> Estrógeno</span>
-            <span><i class="horm-dot su-afc04a"></i> Progesterona</span>
-            <span><i class="horm-dot su-e2e71a"></i> LH (pico ovulatorio)</span>
-            <span><i class="horm-dot su-43a083"></i> FSH</span>
+            <span class="horm-c-estrogen"><i class="horm-dot horm-dot-estrogen"></i> Estrógeno</span>
+            <span class="horm-c-progesterone"><i class="horm-dot horm-dot-progesterone"></i> Progesterona</span>
+            <span class="horm-c-lh"><i class="horm-dot horm-dot-lh"></i> LH (pico ovulatorio)</span>
+            <span class="horm-c-fsh"><i class="horm-dot horm-dot-fsh"></i> FSH</span>
           </div>
           <div class="conv-row su-5c24a3">
             <label class="su-97445a">Día del ciclo <input type="range" id="hormDaySlider" min="1" max="28" value="1" class="su-046678"></label>
