@@ -627,7 +627,7 @@ function buildDialog() {
     '<div class="cu-hero"><h4>🌱 Mi diario de cartas</h4>' +
     '<p>¿Qué te movió de la carta de hoy? Una frase basta. Todo queda en tu dispositivo.</p>' +
     '<div id="cuStats"></div></div>' +
-    '<div class="cu-search" style="flex-direction:column;align-items:stretch;gap:8px"><label style="font-size:.85em;opacity:.85">Hoy esta carta me dice…<textarea id="cuHoyTxt" rows="3" placeholder="1 frase basta: ¿qué te movió de la carta?" style="width:100%;margin-top:6px"></textarea></label>' +
+    '<div class="cu-search su-58c0b0"><label class="su-80735f">Hoy esta carta me dice…<textarea id="cuHoyTxt" rows="3" placeholder="1 frase basta: ¿qué te movió de la carta?" class="su-a42d24"></textarea></label>' +
     '<div class="cu-card-actions"><button type="button" class="btn btn-accent su-30e741" id="cuGuardarHoy">💾 Guardar hoy</button>' +
     '<button type="button" class="btn su-30e741" id="cuAzar">🎲 Carta al azar</button></div></div>' +
     '<div id="cuDiarioLista"></div>' +

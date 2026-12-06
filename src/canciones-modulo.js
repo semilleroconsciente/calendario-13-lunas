@@ -393,7 +393,7 @@ function build() {
 
     /* MEDICINA */
     '<div id="cancionesDialog_panel_medicina" hidden>' +
-      '<div class="menstrual-card" style="border-color:#c9a227"><h4>⚠️ Aviso responsable</h4>' +
+      '<div class="menstrual-card su-fadc68"><h4>⚠️ Aviso responsable</h4>' +
       '<p class="muted">La música <b>acompaña</b>: calma, ordena y vincula. <b>No reemplaza</b> tratamiento médico, psicológico ni urgencias. Si hay crisis, ideación suicida, violencia o adicción: <b>*4141 SENDA · 600 360 7777 Salud Responde · 132 Bomberos · 133 Carabineros</b>. Volumen moderado (≤60%), pausas, y nunca con audífonos a todo volumen ni conduciendo con binaurales.</p></div>' +
       '<p class="muted">💊 Subsecciones de medicina musical 👇</p>' +
       '<div class="timer-tabs">' +

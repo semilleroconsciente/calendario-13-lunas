@@ -7,6 +7,7 @@
       <p class="muted su-77e2fe">Pesca artesanal de caletas Lirquén, Penco y Talcahuano. Datos para orilla, kayak y bote. <b>Respeta vedas y tallas</b> — pesca es sustento, no depredación.</p>
       <div class="timer-tabs su-4dca21">
         <button type="button" id="tabPescaHoy" class="btn btn-accent su-30e741">🎣 Pesca hoy</button>
+        <button type="button" id="tabPescaLicencia" class="btn su-30e741">🪪 Licencia</button>
         <button type="button" id="tabPescaHistoria" class="btn su-30e741">📜 Historia</button>
       </div>
       <div id="pescaHoyPanel">
@@ -59,6 +60,62 @@
       </div>
       </div>
       <div id="pescaHistoriaPanel" class="hidden su-d2c171"></div>
+      <div id="pescaLicenciaPanel" class="hidden">
+        <div class="menstrual-card">
+          <h4>🪪 Licencia de pesca — pesca tranquila y legal</h4>
+          <p class="muted su-11a508">Si pescas por <b>diversión o autoconsumo</b> desde orilla, kayak o bote necesitas <b>Licencia de Pesca Recreativa (Sernapesca)</b>. Si <b>vendes lo que pescas</b> o vives de la caleta necesitas <b>RPA artesanal</b> (otro trámite). Contenido educativo — <b>verifica siempre la norma vigente en sernapesca.cl</b>.</p>
+          <div id="fishLicBanner" class="chip su-f5ce59"></div>
+        </div>
+        <div class="menstrual-grid su-d2c171">
+          <div class="menstrual-card">
+            <h4>🧭 ¿Cuál te corresponde?</h4>
+            <p><b>🎣 Recreativa (la mayoría)</b><br><span class="muted">Orilla, roquerío, kayak, bote no comercial, buceo apnea por diversión. Se saca en línea en Sernapesca. Obligatoria en general desde los 12 años — confirma edad en la norma vigente.</span></p>
+            <p><b>⚓ Artesanal RPA (oficio)</b><br><span class="muted">Si vendes, trabajas embarcado o en caleta (El Refugio, La Cata). Inscripción en el <b>Registro Pesquero Artesanal (RPA)</b> + matrícula de la embarcación en <b>Capitanía de Puerto</b>. Se hace presencial: Sernapesca + Capitanía de Lirquén.</span></p>
+          </div>
+          <div class="menstrual-card">
+            <h4>🎫 Tipos y vigencia (recreativa)</h4>
+            <p class="muted su-11a508">Elige <b>aguas marinas</b>, <b>continentales</b> o <b>ambas</b>, y vigencia <b>diaria, semanal, mensual o anual</b>. El valor se cobra en <b>UTM</b> y cambia cada año — revisa la tabla vigente al momento de pagar.</p>
+            <p class="muted su-11a508">Exenciones de <b>pago</b> habituales: mayores de 65, menores de 12 y personas con discapacidad inscritas. Igual deben <b>obtener el documento y portar acreditación</b>. Confirma requisitos en sernapesca.cl antes de salir.</p>
+          </div>
+        </div>
+        <div class="menstrual-card su-d2c171">
+          <h4>📝 Cómo sacarla en línea (5 minutos)</h4>
+          <p class="muted su-11a508">1 · Entra a <b>sernapesca.cl → Pesca recreativa → Solicitar licencia</b>.<br>2 · Identifícate (ClaveÚnica o datos + correo).<br>3 · Elige <b>tipo de aguas + vigencia</b> según tu pesca.<br>4 · Paga en línea (tarjeta/transferencia).<br>5 · <b>Descarga el PDF</b> y guárdalo en el celular + una copia impresa en bolsa seca.<br>6 · Anótala abajo en <b>Mi licencia</b> para recordar el vencimiento.</p>
+          <div class="dlg-actions su-8f9e27">
+            <button type="button" id="fishLicOpenSernapesca" class="btn btn-accent su-30e741">🌐 Abrir sernapesca.cl</button>
+            <button type="button" id="fishLicGoVedas" class="btn su-337714">📏 Ver vedas y tallas</button>
+          </div>
+        </div>
+        <div class="menstrual-card su-d2c171">
+          <h4>🔍 En fiscalización: qué llevar</h4>
+          <p class="muted su-11a508">Te pueden controlar <b>Sernapesca, Armada (Capitanía) y Carabineros</b>. Lleva siempre:</p>
+          <p class="muted su-11a508">• <b>Licencia vigente</b> (digital o impresa) + <b>cédula de identidad</b>.<br>• Respetar <b>cuota diaria, talla mínima y veda</b> de cada especie.<br>• Solo <b>aparejos personales</b> de pesca recreativa (caña, línea de mano). Nada de redes, explosivos, tóxicos ni corriente.<br>• <b>Prohibido vender</b> lo capturado con licencia recreativa.<br>• Devuelve <b>hembras con huevos y ejemplares bajo talla</b>. Si hay <b>marea roja</b>, no coseches (consulta sernapesca.cl).</p>
+          <p class="muted su-0d5be0">Multas en UTM + decomiso de captura y equipo. Pescar sin licencia o en veda sale más caro que la licencia anual.</p>
+        </div>
+        <div class="menstrual-card su-d2c171">
+          <h4>📏 Vedas y tallas que sí o sí debes mirar (Penco)</h4>
+          <p class="muted su-11a508">• <b>Merluza común:</b> veda referencial en <b>septiembre</b> · talla 30 cm.<br>• <b>Congrio:</b> veda referencial de <b>invierno</b> · talla 40 cm.<br>• <b>Jurel, sierra, corvina, lenguado, robalo:</b> respeta <b>talla mínima y cuota diaria</b> de la tabla vigente.<br>• <b>Marea roja / toxinas:</b> revisa el estado sanitario antes de mariscar.</p>
+          <p class="muted su-0d5be0">Las fechas exactas cambian por resolución cada año. Revisa <b>Sernapesca → Vedas</b> y la tabla de <b>🐟 Especies locales</b> de esta misma ventana antes de cada salida.</p>
+        </div>
+        <div class="menstrual-card su-d2c171">
+          <h4>💾 Mi licencia — recordatorio privado</h4>
+          <p class="muted su-11a508">Queda <b>privado y local</b> en este dispositivo. No reemplaza el documento oficial.</p>
+          <div class="conv-row">
+            <label>Tipo <select id="fishLicTipo"><option value="">—</option><option value="marina">🌊 Marina</option><option value="continental">🏞️ Continental</option><option value="ambas">🌊+🏞️ Ambas</option><option value="artesanal">⚓ Artesanal RPA</option></select></label>
+            <label>Vigente hasta <input type="date" id="fishLicHasta"></label>
+          </div>
+          <div class="conv-row">
+            <label>Folio / N° <input type="text" id="fishLicFolio" placeholder="ej: 123456" maxlength="20"></label>
+            <label>Nota <input type="text" id="fishLicNota" placeholder="ej: PDF en el celular" maxlength="60"></label>
+          </div>
+          <div class="dlg-actions su-59a5a8">
+            <button type="button" id="fishLicSave" class="btn btn-accent su-30e741">💾 Guardar mi licencia</button>
+            <button type="button" id="fishLicClear" class="btn su-214f75">🗑 Borrar</button>
+          </div>
+          <div id="fishLicEstado" class="chip su-f5ce59"></div>
+        </div>
+        <p class="muted su-0d5be0">Fuentes: Ley 20.256 de Pesca Recreativa · Sernapesca (licencias, vedas y tallas) · SHOA (mareas) · Capitanía de Puerto de Lirquén. Revisado para Penco / Golfo de Arauco. Verifica vigencia antes de cada temporada.</p>
+      </div>
       <div class="dlg-actions"><button type="button" id="fishingClose" class="btn">Cerrar</button></div>
     </form>
   </dialog>

@@ -114,7 +114,7 @@ var POR_SUB = {
     ex: [['🌕 Fases lunares', 'https://www.timeanddate.com/moon/phases/']]
   },
   'sosten': {
-    in: ['btnDueloFull', 'btnAdicciones', 'btnPsicologia', 'btnApoyo', 'btnConvivHablar'],
+    in: ['btnDueloFull', 'btnAdicciones', 'btnPsicologia', 'btnApoyo', 'btnConvivHablar', 'btnParejaGuia'],
     ex: [['🆘 SENDA · Adicciones *4141', 'https://www.senda.gob.cl'], ['📞 Fono Salud Responde', 'https://www.minsal.cl']]
   },
   /* 🏡 Hogar y Vida Práctica */
@@ -127,8 +127,12 @@ var POR_SUB = {
     ex: [['⚡ SEC · Electricidad y combustibles', 'https://www.sec.cl'], ['☀️ Energía (Ministerio)', 'https://www.energia.gob.cl']]
   },
   'familia': {
-    in: ['btnArbolFull', 'btnVozAbuelos', 'btnConstelaciones', 'btnCrianza', 'btnTales'],
+    in: ['btnArbolFull', 'btnVozAbuelos', 'btnConstelaciones', 'btnCrianza', 'btnTales', 'btnParejaGuia', 'btnCumple'],
     ex: [['📜 Registro Civil · Partidas y certificados', 'https://www.registrocivil.cl'], ['🧒 Chile Crece Contigo', 'https://www.crececontigo.gob.cl']]
+  },
+  'pareja': {
+    in: ['btnParejaGuia', 'btnParejaHablar', 'btnParejaAcuerdos', 'btnParejaIntimidad', 'btnParejaProyectos', 'btnParejaBitacora', 'btnConvivHablar', 'btnViolence'],
+    ex: [['📞 Fono Familia 149 (24 h)', 'https://www.chileatiende.gob.cl'], ['🟣 SERNAMEG · Violencia contra la mujer', 'https://www.sernameg.gob.cl']]
   },
   /* 🤝 Comunidad */
   'red': {
@@ -140,7 +144,7 @@ var POR_SUB = {
     ex: [['📻 SUBTEL · Radioaficionados', 'https://www.subtel.gob.cl'], ['📡 Meshtastic · Red libre', 'https://meshtastic.org']]
   },
   'convivencia-vecinal': {
-    in: ['btnConvivGuia', 'btnConvivFichas', 'btnConvivHablar', 'btnConvivBitacora', 'btnConvivLuna', 'btnConvivRecursos', 'btnMuni', 'btnDerechos'],
+    in: ['btnConvivGuia', 'btnConvivFichas', 'btnConvivHablar', 'btnConvivBitacora', 'btnConvivLuna', 'btnConvivRecursos', 'btnMuni', 'btnDerechos', 'btnParejaHablar'],
     ex: [['🏘️ Ley de Copropiedad (MINVU)', 'https://www.minvu.gob.cl'], ['📜 ChileAtiende · Mediación', 'https://www.chileatiende.gob.cl']]
   },
   'ciberseguridad': {
@@ -182,6 +186,13 @@ var POR_BTN = {
   'btnNutri': { in: ['btnMeal', 'btnHuerta', 'btnBodega', 'btnDespensa', 'btnSiembra'], ex: [['🥗 Guías alimentarias MINSAL', 'https://www.minsal.cl'], ['🌱 FAO · Nutrición', 'https://www.fao.org']] },
   'btnMedic': { in: ['btnLawen', 'btnFirstAid', 'btnNutri', 'btnMujerMedicina', 'btnFerti'], ex: [['🌿 MINSAL · Medicina complementaria', 'https://www.minsal.cl']] },
   'btnAdicciones': { in: ['btnPsicologia', 'btnDueloFull', 'btnApoyo', 'btnGratitud', 'btnHabits'], ex: [['🌿 SENDA · Ayuda *4141', 'https://www.senda.gob.cl'], ['📞 Salud Responde 600 360 7777', 'https://www.minsal.cl']] },
+  'btnParejaGuia': { in: ['btnParejaHablar', 'btnParejaAcuerdos', 'btnParejaProyectos', 'btnViolence', 'btnConvivHablar', 'btnFerti', 'btnFinance'], ex: [['🟣 SERNAMEG · Violencia contra la mujer', 'https://www.sernameg.gob.cl'], ['📞 Fono Familia 149', 'https://www.chileatiende.gob.cl']] },
+  'btnParejaHablar': { in: ['btnConvivHablar', 'btnParejaAcuerdos', 'btnParejaBitacora', 'btnBreath', 'btnPsicologia'], ex: [] },
+  'btnParejaAcuerdos': { in: ['btnParejaHablar', 'btnParejaBitacora', 'btnFinance', 'btnConvivBitacora', 'btnViolence'], ex: [['📜 ChileAtiende · Mediación', 'https://www.chileatiende.gob.cl']] },
+  'btnParejaIntimidad': { in: ['btnMenstrual', 'btnFerti', 'btnClimaterio', 'btnMedic', 'btnParejaHablar'], ex: [['💚 MINSAL · Salud sexual', 'https://www.minsal.cl']] },
+  'btnParejaProyectos': { in: ['btnFinance', 'btnMeal', 'btnHomeTasks', 'btnArbolFull', 'btnParejaBitacora'], ex: [] },
+  'btnParejaBitacora': { in: ['btnGratitud', 'btnDreams', 'btnBreath', 'btnParejaGuia', 'btnDueloFull'], ex: [] },
+  'btnViolence': { in: ['btnParejaGuia', 'btnApoyo', 'btnFirstAid', 'btnEvac', 'btnPsicologia', 'btnConvivRecursos'], ex: [['🟣 SERNAMEG · Violencia contra la mujer', 'https://www.sernameg.gob.cl'], ['🚨 SENAPRED · Emergencias', 'https://www.senapred.cl']] },
   'btnCanciones': { in: ['btnMusicaMedicina', 'btnGuitar', 'btnUkelele', 'btnCanto', 'btnMusicaPractica', 'btnBreath', 'btnEnergia'], ex: [['🎶 Biblioteca Pública Digital · Música', 'https://www.bpdigital.cl'], ['🎭 Ministerio de las Culturas', 'https://www.cultura.gob.cl']] },
   'btnMusicaMedicina': { in: ['btnCanciones', 'btnBreath', 'btnEnergia', 'btnCircadian', 'btnEspiritu', 'btnDueloFull'], ex: [['🧠 Salud mental (MINSAL)', 'https://www.minsal.cl'], ['📞 Salud Responde 600 360 7777', 'https://www.minsal.cl']] },
   'btnFirstAid': { in: ['btnEvac', 'btnBomberos', 'btnApoyo', 'btnMedic', 'btnNatacion'], ex: [['🩹 SAMU 131 · MINSAL', 'https://www.minsal.cl'], ['🚒 Bomberos 132', 'https://www.bomberos.cl']] }

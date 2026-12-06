@@ -77,6 +77,7 @@
     'min/electrocultura-modulo.min.js?v=1',
     'min/red-comunitaria-modulo.min.js?v=1',
     'min/convivencia-vecinal-modulo.min.js?v=1',
+    'min/pareja-modulo.min.js?v=1',
     'min/ciberseguridad-modulo.min.js?v=1',
     'min/open-source-modulo.min.js?v=2',
     'min/ia-modulo.min.js?v=4',

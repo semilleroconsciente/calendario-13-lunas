@@ -51,13 +51,17 @@ const BASE = `http://localhost:${PORT}`;
 // Recuento 2026-11-13 (auditoría: doble DFT bisiesto + cifrado opcional AES-GCM
 // + endurecimiento sanitize/XSS): JS raw 6406K, gzip 2148K. Techos 6480/2220
 // (+~1-3% holgura). Ante un exceso futuro, partir/diferir antes que subir.
+// Recuento 2026-12-06 (sección 💞 Pareja y Vínculos + crecimiento acumulado:
+// pesca-historia/fishingDialog, enlaces-relacionados): index 61K, JS 6593K
+// raw, gzip 2213K, CORE 426. Techos = medido + ~2-3% (63/6730/2280/440).
+// Sigue vigente: ante un exceso futuro, partir/diferir antes que subir.
 const BUDGET = {
-  'index.html KB': 60,
-  'JS total raw KB': 6480,
+  'index.html KB': 63,
+  'JS total raw KB': 6730,
   'CSS total raw KB': 200,
-  'gzip total KB': 2220,
+  'gzip total KB': 2280,
   'TTFB index ms': 500,
-  'entradas SW CORE': 420,
+  'entradas SW CORE': 440,
 };
 
 function get(p, gzip) {

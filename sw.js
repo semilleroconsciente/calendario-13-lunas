@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Semillero Consciente. Licencia: GNU GPLv3 o posterior (ver COPYING).
 // SPDX-License-Identifier: GPL-3.0-or-later
 // v55
-const CACHE = 'cal13-v156-offline';
+const CACHE = 'cal13-v157-offline';
 const MEDIA_CACHE = 'cal13-media-v1';
 
 // Lista completa de archivos que usa index.html (bare + con ?v=).
@@ -347,6 +347,8 @@ const CORE = [
   './min/oraculo-modulo.min.js?v=1',
   './min/orden-herramientas-modulo.min.js',
   './min/orden-herramientas-modulo.min.js?v=1',
+  './min/pareja-modulo.min.js',
+  './min/pareja-modulo.min.js?v=1',
   './min/penco-guia.min.js',
   './min/penco-guia.min.js?v=1',
   './min/permacultura-modulo.min.js',

@@ -121,11 +121,12 @@ function renderPescaHistoria() {
 var pescaTab = 'hoy';
 function switchPescaTab(t) {
   pescaTab = t;
-  var tabs = { hoy: $('tabPescaHoy'), historia: $('tabPescaHistoria') };
+  var tabs = { hoy: $('tabPescaHoy'), licencia: $('tabPescaLicencia'), historia: $('tabPescaHistoria') };
   Object.keys(tabs).forEach(function (k) { if (tabs[k]) tabs[k].classList.toggle('btn-accent', k === t); });
-  var panels = { hoy: $('pescaHoyPanel'), historia: $('pescaHistoriaPanel') };
+  var panels = { hoy: $('pescaHoyPanel'), licencia: $('pescaLicenciaPanel'), historia: $('pescaHistoriaPanel') };
   Object.keys(panels).forEach(function (k) { if (panels[k]) panels[k].classList.toggle('hidden', k !== t); });
   if (t === 'historia') renderPescaHistoria();
+  if (t === 'licencia') renderFishLicense();
 }
 
 /* ---------- Mejora Pesca hoy: accesos ---------- */
@@ -135,28 +136,119 @@ function mejorarPescaHoy() {
     var div = document.createElement('div');
     div.id = 'pescaHoyPlus';
     div.innerHTML = '<div class="dlg-actions su-8f9e27">' +
+      '<button type="button" id="phoyGoLic" class="btn su-337714">🪪 Ver licencia</button>' +
       '<button type="button" id="phoyGoHist" class="btn su-337714">📜 Ver historia</button>' +
       '<button type="button" id="phoyGoForm" class="btn su-337714">📓 Ir a la bitácora</button></div>';
     todayBox.appendChild(div);
+    var gl = $('phoyGoLic'); if (gl) gl.onclick = function () { switchPescaTab('licencia'); };
     var gh = $('phoyGoHist'); if (gh) gh.onclick = function () { switchPescaTab('historia'); };
     var gf = $('phoyGoForm');
     if (gf) gf.onclick = function () { try { var f = $('fishLogDate'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} };
   }
+  try { renderFishLicenseBanner(); } catch (e) {}
+}
+
+/* ---------- LICENCIA: recordatorio local (privado) ---------- */
+function getFishLicense() {
+  try {
+    var u = (typeof userData === 'function') ? userData() : null;
+    if (!u) return {};
+    if (!u.fishingLicense || typeof u.fishingLicense !== 'object') u.fishingLicense = {};
+    return u.fishingLicense;
+  } catch (e) { return {}; }
+}
+function fishLicenseDaysLeft(hasta) {
+  try {
+    if (!hasta) return null;
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    var fin = new Date(hasta + 'T00:00:00');
+    if (isNaN(fin.getTime())) return null;
+    return Math.round((fin - hoy) / 86400000);
+  } catch (e) { return null; }
+}
+function renderFishLicenseBanner() {
+  var banner = $('fishLicBanner');
+  if (!banner) return;
+  var lic = getFishLicense();
+  if (!lic.hasta) { banner.innerHTML = '⚠️ Aún no registras tu licencia abajo. Guárdala para recordar el vencimiento.'; return; }
+  var dias = fishLicenseDaysLeft(lic.hasta);
+  if (dias === null) { banner.innerHTML = '🪪 Licencia registrada hasta ' + esc(lic.hasta); return; }
+  if (dias < 0) banner.innerHTML = '🔴 Licencia vencida hace ' + Math.abs(dias) + ' días (' + esc(lic.hasta) + '). Renuévala en sernapesca.cl antes de salir.';
+  else if (dias <= 15) banner.innerHTML = '🟡 Tu licencia vence en ' + dias + ' días (' + esc(lic.hasta) + '). Renueva con tiempo.';
+  else banner.innerHTML = '🟢 Licencia vigente por ' + dias + ' días más (hasta ' + esc(lic.hasta) + '). Llévala + cédula.';
+}
+function renderFishLicense() {
+  try { renderFishLicenseBanner(); } catch (e) {}
+  var estado = $('fishLicEstado');
+  var lic = getFishLicense();
+  var tipo = $('fishLicTipo'), hasta = $('fishLicHasta'), folio = $('fishLicFolio'), nota = $('fishLicNota');
+  if (tipo && lic.tipo && !tipo.value) tipo.value = lic.tipo;
+  if (hasta && lic.hasta && !hasta.value) hasta.value = lic.hasta;
+  if (folio && lic.folio && !folio.value) folio.value = lic.folio;
+  if (nota && lic.nota && !nota.value) nota.value = lic.nota;
+  if (!estado) return;
+  if (!lic.hasta && !lic.tipo && !lic.folio) { estado.textContent = 'Sin licencia guardada aún.'; return; }
+  var dias = fishLicenseDaysLeft(lic.hasta);
+  var txt = '🪪 ' + (lic.tipo || 'Licencia') + (lic.folio ? ' · folio ' + lic.folio : '') + (lic.hasta ? ' · hasta ' + lic.hasta : '');
+  if (dias !== null) txt += dias < 0 ? ' · vencida' : ' · ' + dias + ' días restantes';
+  estado.textContent = txt;
+}
+function setupFishLicense() {
+  var save = $('fishLicSave');
+  if (save && !save.dataset.w) {
+    save.dataset.w = '1';
+    save.onclick = function () {
+      var lic = getFishLicense();
+      var tipo = $('fishLicTipo'), hasta = $('fishLicHasta'), folio = $('fishLicFolio'), nota = $('fishLicNota');
+      lic.tipo = tipo ? tipo.value : '';
+      lic.hasta = hasta ? hasta.value : '';
+      lic.folio = folio ? String(folio.value || '').trim().slice(0, 20) : '';
+      lic.nota = nota ? String(nota.value || '').trim().slice(0, 60) : '';
+      try { if (typeof scheduleSave === 'function') scheduleSave('Licencia guardada ✓'); } catch (e) {}
+      renderFishLicense();
+      try { alert('🪪 Licencia guardada (solo en este dispositivo).'); } catch (e) {}
+    };
+  }
+  var clear = $('fishLicClear');
+  if (clear && !clear.dataset.w) {
+    clear.dataset.w = '1';
+    clear.onclick = function () {
+      if (!confirm('¿Borrar tu recordatorio de licencia?')) return;
+      try {
+        var u = userData(); u.fishingLicense = {};
+        if (typeof scheduleSave === 'function') scheduleSave();
+      } catch (e) {}
+      var ids = ['fishLicTipo', 'fishLicHasta', 'fishLicFolio', 'fishLicNota'];
+      ids.forEach(function (id) { var el = $(id); if (el) el.value = ''; });
+      renderFishLicense();
+    };
+  }
+  var open = $('fishLicOpenSernapesca');
+  if (open && !open.dataset.w) {
+    open.dataset.w = '1';
+    open.onclick = function () { try { window.open('https://www.sernapesca.cl/pesca-recreativa/', '_blank', 'noopener'); } catch (e) {} };
+  }
+  var vedas = $('fishLicGoVedas');
+  if (vedas && !vedas.dataset.w) {
+    vedas.dataset.w = '1';
+    vedas.onclick = function () { try { switchPescaTab('hoy'); } catch (e) {} setTimeout(function () { try { var s = $('fishingSpeciesBox'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e2) {} }, 80); };
+  }
 }
 
 function setupPescaHistoria() {
-  if (!$('fishingDialog') || !$('tabPescaHistoria')) {
+  if (!$('fishingDialog') || !$('tabPescaHistoria') || !$('tabPescaLicencia')) {
     window._phistRetry = (window._phistRetry || 0) + 1;
     if (window._phistRetry < 60) setTimeout(setupPescaHistoria, 500);
     return;
   }
   try {
     var btn = $('btnFishing');
-    if (btn && btn.dataset && btn.dataset.keywords && btn.dataset.keywords.indexOf('historia') < 0)
-      btn.dataset.keywords += ' historia pesca caleta lirqen san pedro wampo corral ballena carbon veda merluza jurel sierra congrio origen lafkenche';
+    if (btn && btn.dataset && btn.dataset.keywords && btn.dataset.keywords.indexOf('licencia') < 0)
+      btn.dataset.keywords += ' historia pesca caleta lirqen san pedro wampo corral ballena carbon veda merluza jurel sierra congrio origen lafkenche licencia permiso sernapesca rpa artesanal recreativa folio vigencia multa capitania';
   } catch (e) {}
-  var tH = $('tabPescaHoy'), tS = $('tabPescaHistoria');
+  var tH = $('tabPescaHoy'), tL = $('tabPescaLicencia'), tS = $('tabPescaHistoria');
   if (tH && !tH.dataset.w) { tH.dataset.w = '1'; tH.onclick = function () { switchPescaTab('hoy'); }; }
+  if (tL && !tL.dataset.w) { tL.dataset.w = '1'; tL.onclick = function () { switchPescaTab('licencia'); }; }
   if (tS && !tS.dataset.w) { tS.dataset.w = '1'; tS.onclick = function () { switchPescaTab('historia'); }; }
   try {
     if (typeof renderFishingDialog === 'function' && !window._pescaWrapped) {
@@ -165,7 +257,9 @@ function setupPescaHistoria() {
       renderFishingDialog = function () {
         var r = orig.apply(this, arguments);
         try { mejorarPescaHoy(); } catch (e) {}
+        try { setupFishLicense(); } catch (e3) {}
         try { if (pescaTab === 'historia') renderPescaHistoria(); } catch (e2) {}
+        try { if (pescaTab === 'licencia') renderFishLicense(); } catch (e4) {}
         return r;
       };
     }
@@ -173,9 +267,10 @@ function setupPescaHistoria() {
   var b = $('btnFishing');
   if (b && !b.dataset.phistW) {
     b.dataset.phistW = '1';
-    b.addEventListener('click', function () { try { switchPescaTab('hoy'); } catch (e) {} });
+    b.addEventListener('click', function () { try { switchPescaTab('hoy'); } catch (e) {} try { setupFishLicense(); renderFishLicenseBanner(); } catch (e2) {} });
   }
   try { renderPescaHistoria(); } catch (e) {}
+  try { setupFishLicense(); renderFishLicenseBanner(); } catch (e2) {}
 }
 
 window.PescaHistoria = { tab: switchPescaTab, renderHistoria: renderPescaHistoria };
